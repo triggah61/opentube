@@ -3,7 +3,7 @@
 ## A peer-review draft for a video platform with transparent ranking and participation rewards
 
 **Status:** Design proposal / not production-ready  
-**Version:** 0.1  
+**Version:** 0.2  
 **Date:** 2026-08-18  
 **License proposal:** CC BY 4.0 for this paper; MIT or Apache-2.0 for reference software
 
@@ -13,7 +13,7 @@
 
 The Open Participation Video Protocol (OPVP) is a proposed open-source video platform in which viewers, creators, moderators, and advertisers participate in a transparent economic system. The protocol publishes its feed-ranking logic, reward formulas, emission schedule, and governance rules so that users can inspect and reproduce the system.
 
-OPVP does not treat unverified clicks or raw watch time as proof of valuable human participation. Rewards are issued only after risk-adjusted verification, with delayed settlement, caps, reputation, and anti-collusion controls. The initial implementation should use non-transferable points and an off-chain ledger. A transferable token should be considered only after adversarial testing, independent audits, and legal review.
+OPVP does not treat unverified clicks or raw watch time as proof of valuable human participation. Rewards are issued only after risk-adjusted verification, with delayed settlement, caps, reputation, and anti-collusion controls. The initial implementation should use non-transferable points and an off-chain ledger. A transferable token should be considered only after adversarial testing, independent audits, and legal review. The proposed monetary design borrows Bitcoin's fixed issuance and halving concepts, but replaces computational mining with verified participation accounting.
 
 The central design claim is that open source and security are compatible. Security comes from transparent rules, cryptography, least privilege, reproducible builds, review, monitoring, and incentives—not from concealing the protocol.
 
@@ -288,9 +288,123 @@ All major metrics should be accompanied by methodology, limitations, and reprodu
 - Which token functions are necessary, and which merely create speculation?
 - How should the protocol respond to coordinated political, commercial, or state-sponsored manipulation?
 
+## 13. Bitcoin-inspired monetary model
+
+OPVP may use a Bitcoin-inspired monetary policy without using Bitcoin's Proof-of-Work consensus mechanism. Bitcoin issues coins according to a predetermined schedule, reduces issuance through halvings, and allows transaction fees to become increasingly important as issuance declines. OPVP adopts the predictability of that model while recognizing that video participation is not computational work and cannot be treated as equivalent security work.
+
+### 13.1 Supply and issuance
+
+The protocol should define a maximum supply `M` before a transferable token is launched. New units may be allocated only through the published emission schedule or explicitly defined protocol grants. No administrator, operator, or advertiser may create units outside those rules.
+
+For epoch `n`, the maximum emission is:
+
+```text
+E(n) = E_0 / 2^(floor(n / H))
+```
+
+`E_0` is the initial epoch emission and `H` is the number of epochs between halvings. The emission schedule, maximum supply, initial allocations, treasury policy, and any unissued or disputed-reward treatment must be public and independently reproducible.
+
+### 13.2 Participation issuance is not Proof of Work
+
+Bitcoin miners compete by expending computational resources. OPVP participants earn a share of scheduled issuance based on verified contribution to the platform. This is an accounting and incentive mechanism, not a consensus mechanism and not a guarantee that an interaction was performed by a unique human.
+
+The protocol should therefore use the terms **participation issuance**, **contribution rewards**, or **verified participation rewards** rather than claiming that users are mining in the Bitcoin security sense.
+
+### 13.3 Fees and long-term sustainability
+
+As issuance declines, platform revenues should increasingly support the economy through advertising fees, promotion fees, creator-service fees, and optional transfer or settlement fees. Fees should be transparent and should not be used to conceal inflation.
+
+The system should publish simulations showing whether creator income, moderation funding, infrastructure costs, and treasury resources remain viable after each halving.
+
+## 14. Chain and settlement architecture
+
+OPVP does not initially require its own blockchain mainnet. Building a new chain would require consensus engineering, validators, networking, wallets, explorers, security monitoring, and a sustainable validator incentive system. The recommended approach is to operate the video application and reward ledger independently, then use an existing public chain for settlement.
+
+### 14.1 Off-chain activity, on-chain settlement
+
+Video views, reactions, comments, ranking signals, and provisional rewards should be processed in the OPVP application ledger. Eligible balances can be settled on-chain in batches for withdrawals, tips, creator payments, advertising, and governance. This avoids making every interaction depend on blockchain fees or confirmation times.
+
+### 14.2 Initial chain
+
+Solana is the proposed first settlement network because it is designed for high-throughput, low-cost transactions and has a native token-program architecture. The first transferable OPVP token should be deployed only after the points system, fraud controls, and economic simulations are validated.
+
+### 14.3 Optional EVM expansion
+
+OPVP may later deploy representations on BNB Smart Chain, Base, or Ethereum when user demand, liquidity, advertising integrations, or wallet compatibility justify the added complexity. These are not separate OPVP monetary systems. The global supply must remain unified across all networks.
+
+For a cross-chain transfer, tokens must follow a controlled lock-and-mint or burn-and-mint process:
+
+```text
+source-chain tokens locked or burned
+        ↓
+bridge verification and rate limits
+        ↓
+destination-chain representation released or minted
+```
+
+The supply invariant is:
+
+```text
+Σ circulating supply across all chains
++ authorized locked bridge balances
+≤ protocol maximum supply
+```
+
+OPVP should use an independently audited interoperability protocol rather than writing a bridge from scratch. Every bridge requires separate audits, transfer limits, emergency controls, key-management procedures, and monitoring.
+
+### 14.4 Gas abstraction
+
+Users should not be required to hold SOL, ETH, or BNB merely to claim low-value rewards. Where legally and economically appropriate, OPVP may sponsor or batch settlement transactions and recover costs from platform revenue or clearly disclosed service fees.
+
+## 15. Deployment phases
+
+### Phase 0 — Research and governance
+
+Define ownership, licenses, jurisdictions, governance roles, success metrics, funding, and the risk register.
+
+### Phase 1 — Protocol specification
+
+Finalize reward eligibility, fraud treatment, emission, halvings, allocation percentages, ranking inputs, privacy requirements, moderation, and appeals.
+
+### Phase 2 — Economic simulation
+
+Model user growth, creator income, bots, collusion, advertising demand, infrastructure costs, treasury sustainability, and multiple halving events. Do not proceed to token launch without adversarial scenarios and reproducible results.
+
+### Phase 3 — Centralized prototype
+
+Build upload, playback, accounts, feeds, reactions, an off-chain points ledger, reward history, and fraud-review tools. No transferable token is required.
+
+### Phase 4 — Closed alpha
+
+Test with invited creators and viewers. Measure retention, reward distribution, false positives, abuse, moderation load, and operating costs.
+
+### Phase 5 — Public beta
+
+Open the points system to broader participation with caps, delayed settlement, public algorithm documentation, privacy policies, safety controls, and a public review process.
+
+### Phase 6 — Security and economic audit
+
+Audit the application, reward accounting, fraud controls, ranking manipulation resistance, privacy model, key management, token program, and settlement design.
+
+### Phase 7 — Solana testnet
+
+Deploy a test token and settlement program on Solana devnet. Test withdrawals, tips, advertising payments, supply accounting, recovery, and chain outages.
+
+### Phase 8 — Solana mainnet settlement
+
+Launch the first transferable token only after legal review, audit completion, testnet evidence, operational readiness, and a public disclosure of token parameters and authorities.
+
+### Phase 9 — Selective multichain expansion
+
+Add Base, BNB Smart Chain, or Ethereum only when there is demonstrated demand. Treat each bridge and destination deployment as a separate security and operational launch.
+
+### Phase 10 — Progressive decentralization
+
+Gradually open reward verification, governance, moderation, infrastructure operation, and treasury decisions to independent operators under transparent rules.
+
 ## Conclusion
 
-OPVP is best approached as an open video protocol with transparent incentives, not as a token launch. The core product should first prove that people can discover, create, and moderate valuable video content. The economic layer should reward verified contribution, remain capped and auditable, and be introduced progressively.
+OPVP is best approached as an open video protocol with transparent incentives, not as a token launch or a new blockchain. The core product should first prove that people can discover, create, and moderate valuable video content. The economic layer should reward verified contribution, remain capped and auditable, and be introduced progressively. Solana is the proposed first settlement chain; additional chains are optional representations governed by one global supply policy.
 
 Open source can strengthen security when paired with disciplined review, reproducible builds, audits, and constrained governance. It cannot by itself prove that interactions are genuine or that a token economy is sustainable. Those claims require adversarial testing, measurable evidence, and continuous public scrutiny.
 
