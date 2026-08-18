@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="OpenTube — an open video network with transparent participation rewards." />
+    <title>OpenTube — open video, open rewards</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <button class="icon-button menu-button" id="menuButton" aria-label="Toggle navigation">☰</button>
+      <a class="brand" href="#top" aria-label="OpenTube home"><span class="brand-mark">◉</span><span>OpenTube</span></a>
+      <form class="search" id="searchForm" role="search">
+        <input id="searchInput" type="search" placeholder="Search videos, creators, topics" aria-label="Search videos" />
+        <button aria-label="Search">⌕</button>
+      </form>
+      <div class="top-actions">
+        <button class="pill-button upload-button" id="uploadButton">＋ Upload</button>
+        <button class="points-pill" id="pointsButton"><span class="coin">✦</span><span id="pointsBalance">1,284</span><small>points</small></button>
+        <button class="avatar" aria-label="Open profile">A</button>
+      </div>
+    </header>
+
+    <div class="app-shell" id="top">
+      <aside class="sidebar" id="sidebar">
+        <nav aria-label="Primary navigation">
+          <a class="nav-item active" href="#home"><span>⌂</span> Home</a>
+          <a class="nav-item" href="#following"><span>◌</span> Following</a>
+          <a class="nav-item" href="#explore"><span>✦</span> Explore</a>
+          <a class="nav-item" href="#library"><span>▣</span> Library</a>
+        </nav>
+        <div class="sidebar-rule"></div>
+        <p class="eyebrow">Your space</p>
+        <a class="nav-item" href="#studio"><span>▤</span> Creator studio</a>
+        <a class="nav-item" href="#rewards"><span>◈</span> Rewards</a>
+        <div class="sidebar-bottom">
+          <p>Open rules. Shared value.</p>
+          <a href="https://github.com/triggah61/opentube" target="_blank" rel="noreferrer">View the protocol ↗</a>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <section class="hero" id="home">
+          <div>
+            <p class="eyebrow accent">A new kind of video network</p>
+            <h1>Watch what matters.<br /><em>Earn your signal.</em></h1>
+            <p class="hero-copy">Discover independent voices, follow your curiosity, and see exactly how your participation counts.</p>
+          </div>
+          <div class="hero-orbit" aria-hidden="true"><div class="orbit-ring ring-one"></div><div class="orbit-ring ring-two"></div><span>✦</span></div>
+        </section>
+
+        <section class="feed-toolbar" aria-label="Feed filters">
+          <div class="filter-row" id="filterRow">
+            <button class="filter active" data-filter="All">All</button>
+            <button class="filter" data-filter="For you">For you</button>
+            <button class="filter" data-filter="Design">Design</button>
+            <button class="filter" data-filter="Technology">Technology</button>
+            <button class="filter" data-filter="Documentary">Documentary</button>
+            <button class="filter" data-filter="Music">Music</button>
+          </div>
+          <button class="explain-button" id="explainButton">How this feed works <span>↗</span></button>
+        </section>
+
+        <section class="video-grid" id="videoGrid" aria-live="polite"></section>
+
+        <section class="watch-panel hidden" id="watchPanel" aria-label="Video player">
+          <button class="close-watch" id="closeWatch">← Back to feed</button>
+          <div class="watch-layout">
+            <div class="player-frame"><div class="play-symbol">▶</div><span class="player-label">OpenTube preview</span></div>
+            <div class="watch-details">
+              <p class="eyebrow accent" id="watchTopic">OpenTube original</p>
+              <h2 id="watchTitle">Video title</h2>
+              <p class="muted" id="watchMeta">Creator · 0 views</p>
+              <div class="watch-actions"><button class="reaction active" id="watchLike">♡ Like</button><button class="reaction">↗ Share</button><button class="reaction">⋯ More</button></div>
+              <div class="reward-card"><span class="coin large">✦</span><div><strong>Participation reward</strong><p>+<span id="watchReward">12</span> points pending verification</p></div><button id="rewardInfo">?</button></div>
+              <p class="watch-description" id="watchDescription"></p>
+            </div>
+          </div>
+        </section>
+
+        <footer><span>OpenTube prototype · points are not cryptocurrency</span><a href="https://github.com/triggah61/opentube" target="_blank" rel="noreferrer">Open source on GitHub ↗</a></footer>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
