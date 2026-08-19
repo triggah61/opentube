@@ -1,19 +1,19 @@
-# Open Participation Video Protocol
+# OpenTube — Open Participation Creator Video Platform (OPCVP)
 
-## A peer-review draft for a video platform with transparent ranking and participation rewards
+## A peer-review draft for a creator-owned, YouTube-style video platform with transparent discovery, immediate monetization, and participation rewards
 
 **Status:** Design proposal / not production-ready  
 **Version:** 0.2  
-**Date:** 2026-08-18  
+**Date:** 2026-08-19  
 **License proposal:** CC BY 4.0 for this paper; MIT or Apache-2.0 for reference software
 
 > This paper describes a technical and economic design, not an offer to sell a financial asset. Token issuance, custody, advertising, identity, privacy, tax, consumer-protection, securities, money-transmission, AML/KYC, copyright, and platform-liability requirements must be reviewed jurisdiction by jurisdiction before launch.
 
 ## Abstract
 
-The Open Participation Video Protocol (OPVP) is a proposed open-source video platform in which viewers, creators, moderators, and advertisers participate in a transparent economic system. The protocol publishes its feed-ranking logic, reward formulas, emission schedule, and governance rules so that users can inspect and reproduce the system.
+The Open Participation Creator Video Platform (OPCVP) is a proposed open-source, video-first platform centered on creator channels, long-form and short-form video, transparent discovery, immediate monetization, and community participation. It combines YouTube-style publishing and discovery with paid memberships, premium content, and creator-owned audience relationships. Instagram- and X-style features are deferred until the core video and monetization product has traction.
 
-OPVP does not treat unverified clicks or raw watch time as proof of valuable human participation. Rewards are issued only after risk-adjusted verification, with delayed settlement, caps, reputation, and anti-collusion controls. The initial implementation should use non-transferable points and an off-chain ledger. A transferable token should be considered only after adversarial testing, independent audits, and legal review. The proposed monetary design borrows Bitcoin's fixed issuance and halving concepts, but replaces computational mining with verified participation accounting.
+OPSVP does not treat unverified clicks or raw watch time as proof of valuable human participation. Rewards are issued only after risk-adjusted verification, with delayed settlement, caps, reputation, and anti-collusion controls. The initial implementation should use non-transferable points and an off-chain ledger. A transferable token should be considered only after adversarial testing, independent audits, and legal review. The proposed monetary design borrows Bitcoin's fixed issuance and halving concepts, but replaces computational mining with verified participation accounting.
 
 The central design claim is that open source and security are compatible. Security comes from transparent rules, cryptography, least privilege, reproducible builds, review, monitoring, and incentives—not from concealing the protocol.
 
@@ -21,16 +21,16 @@ The central design claim is that open source and security are compatible. Securi
 
 Current video platforms concentrate control over ranking, monetization, moderation, and user data. This creates opaque incentives and makes it difficult for users and creators to verify why content is shown or how value is distributed.
 
-OPVP aims to provide:
+OPCVP aims to provide:
 
-1. A usable desktop and mobile video service.
-2. A creator-owned participation and advertising economy.
-3. Publicly inspectable ranking and reward algorithms.
-4. Predictable, capped issuance with a published halving schedule.
-5. Privacy-preserving resistance to bots, Sybil identities, and collusion.
-6. A gradual path from centralized operations to more decentralized governance and infrastructure.
+1. A video-first experience supporting long-form and short-form publishing on web and mobile browsers.
+2. Creator-owned memberships, premium content, analytics, and payout flows.
+3. Publicly inspectable discovery and recommendation algorithms.
+4. Transparent participation accounting using non-transferable points in the initial release.
+5. Privacy-preserving resistance to bots, Sybil identities, collusion, copyright abuse, and payment fraud.
+6. Data export, creator control, and a gradual path toward more open infrastructure.
 
-OPVP explicitly does **not** claim that every interaction can be proven human, that an algorithm can perfectly measure content quality, or that a token will have market value.
+OPSVP explicitly does **not** claim that every interaction can be proven human, that an algorithm can perfectly measure content quality, or that a token will have market value.
 
 ## 2. System model
 
@@ -38,7 +38,7 @@ The system has six layers:
 
 ### 2.1 Client layer
 
-Open-source web, desktop, and mobile clients provide playback, upload, reactions, comments, creator tools, wallets, and account controls. Releases should be reproducible and signed.
+The initial web client provides channel pages, video playback, search, subscriptions, comments, likes, saves, creator analytics, memberships, premium content, reporting, and account controls. Short-form vertical playback can be supported alongside a standard video player. Direct messages, stories, wallets, and advanced social-network features are deferred. Releases should be reproducible and signed.
 
 ### 2.2 Content layer
 
@@ -56,19 +56,21 @@ This layer estimates whether an event is eligible for rewards. It combines accou
 
 The settlement layer calculates provisional rewards, applies risk adjustments, enforces caps, and eventually credits points or tokens. Reward events should be represented by signed, append-only records that can be audited without exposing unnecessary personal data.
 
-### 2.6 Governance layer
+### 2.6 Social graph and governance layer
 
-Governance controls protocol parameters, software releases, treasury spending, appeals, and emergency response. Governance powers must be limited, logged, time-delayed, and subject to independent review.
+The social graph records follows, subscriptions, interests, remix relationships, community signals, and user-controlled feed preferences. Governance controls protocol parameters, software releases, treasury spending, appeals, and emergency response. Governance powers must be limited, logged, time-delayed, and subject to independent review.
 
 ## 3. Participation and reward design
 
+The initial product monetizes creators through memberships, premium videos or courses, paid events, tips where supported, and optional advertising. Platform revenue may combine subscription plans, transaction fees, and paid creator tools. Creators should be able to export their member and content data.
+
 ### 3.1 Rewardable activities
 
-Potential activities include:
+Potential point-eligible activities include:
 
-- verified viewing that demonstrates meaningful playback rather than an instant page load;
+- verified viewing that demonstrates meaningful attention rather than an instant page load;
 - creating content that receives legitimate audience retention;
-- useful comments, moderation, accessibility improvements, and abuse reports;
+- useful comments, remixes, replies, moderation, accessibility improvements, and abuse reports;
 - creator audience development;
 - advertiser spending and campaign quality; and
 - operating approved public infrastructure.
@@ -128,28 +130,32 @@ The recommended sequence is:
 
 This prevents early speculation from becoming the primary product incentive.
 
-## 4. Advertising and token utility
+## 4. Advertising and deferred token research
 
-Users, creators, or businesses may spend platform value to promote content, sponsor channels, tip creators, or purchase platform services. Advertising must preserve user control and disclose targeting criteria.
+Creators and businesses may eventually purchase promotion, sponsorship, or advertising services. In the initial release, real-money creator monetization is limited to ordinary payment-provider flows for memberships and premium content. Advertising must preserve user control and disclose targeting criteria.
 
 Advertising should be priced through a transparent auction or fixed market rules. Campaigns should include budgets, maximum bids, audience restrictions, delivery logs, and refund rules for invalid traffic. Rewards earned from suspicious activity must not be spendable until settlement completes.
 
 Token utility should be tied to genuine platform functions. Marketing that emphasizes expected appreciation, passive income, or guaranteed returns materially increases legal and consumer-protection risk.
 
-## 5. Feed-ranking protocol
+## 5. Discovery and recommendation protocol
 
-The feed should be reproducible from documented inputs and versioned ranking code. A conceptual ranking score is:
+The primary experience should be a YouTube-style home and discovery system combining subscriptions, search, categories, creator channels, and recommended videos. A short-form vertical feed may be added as a format, but it is not the product boundary. Users should have meaningful controls over topics, repetition, personalization, and chronological views. Recommendations should be reproducible from documented inputs and versioned ranking code. A conceptual ranking score is:
 
 ```text
-Rank(video, viewer) =
+Rank(video, viewer, context) =
   relevance
-  + predicted_satisfaction
+  + predicted_completion
+  + predicted_interaction
   + freshness
   + creator_diversity
   + exploration_bonus
+  + social_graph_affinity
+  + remix_and_conversation_value
   - repetition_penalty
   - safety_penalty
   - manipulation_penalty
+  - unwanted_content_penalty
 ```
 
 The platform should publish:
@@ -220,7 +226,9 @@ The following may be restricted:
 
 Security must be developed through review, testing, deterministic builds, least privilege, monitoring, and staged releases. Hiding implementation details is not a substitute for secure design.
 
-## 8. Governance
+## 8. Community moderation and governance
+
+Community members may opt into moderation tasks. Moderator reputation must build gradually through accurate, consistent, independently audited decisions over time. Rewards should be based on accuracy and judgment quality, not report volume. New reviewers receive low-risk tasks; trusted reviewers may handle broader categories; serious removals, channel restrictions, copyright disputes, and appeals require trained or platform review. Reporting must be rate-limited and resistant to brigading, false reports, and conflicts of interest.
 
 Initial governance should be conservative. A proposed structure is:
 
@@ -290,7 +298,7 @@ All major metrics should be accompanied by methodology, limitations, and reprodu
 
 ## 13. Bitcoin-inspired monetary model
 
-OPVP may use a Bitcoin-inspired monetary policy without using Bitcoin's Proof-of-Work consensus mechanism. Bitcoin issues coins according to a predetermined schedule, reduces issuance through halvings, and allows transaction fees to become increasingly important as issuance declines. OPVP adopts the predictability of that model while recognizing that video participation is not computational work and cannot be treated as equivalent security work.
+OPSVP may use a Bitcoin-inspired monetary policy without using Bitcoin's Proof-of-Work consensus mechanism. Bitcoin issues coins according to a predetermined schedule, reduces issuance through halvings, and allows transaction fees to become increasingly important as issuance declines. OPSVP adopts the predictability of that model while recognizing that video participation is not computational work and cannot be treated as equivalent security work.
 
 ### 13.1 Supply and issuance
 
@@ -306,7 +314,7 @@ E(n) = E_0 / 2^(floor(n / H))
 
 ### 13.2 Participation issuance is not Proof of Work
 
-Bitcoin miners compete by expending computational resources. OPVP participants earn a share of scheduled issuance based on verified contribution to the platform. This is an accounting and incentive mechanism, not a consensus mechanism and not a guarantee that an interaction was performed by a unique human.
+Bitcoin miners compete by expending computational resources. OPSVP participants earn a share of scheduled issuance based on verified contribution to the platform. This is an accounting and incentive mechanism, not a consensus mechanism and not a guarantee that an interaction was performed by a unique human.
 
 The protocol should therefore use the terms **participation issuance**, **contribution rewards**, or **verified participation rewards** rather than claiming that users are mining in the Bitcoin security sense.
 
@@ -318,19 +326,19 @@ The system should publish simulations showing whether creator income, moderation
 
 ## 14. Chain and settlement architecture
 
-OPVP does not initially require its own blockchain mainnet. Building a new chain would require consensus engineering, validators, networking, wallets, explorers, security monitoring, and a sustainable validator incentive system. The recommended approach is to operate the video application and reward ledger independently, then use an existing public chain for settlement.
+OPSVP does not initially require its own blockchain mainnet. Building a new chain would require consensus engineering, validators, networking, wallets, explorers, security monitoring, and a sustainable validator incentive system. The recommended approach is to operate the video application and reward ledger independently, then use an existing public chain for settlement.
 
 ### 14.1 Off-chain activity, on-chain settlement
 
-Video views, reactions, comments, ranking signals, and provisional rewards should be processed in the OPVP application ledger. Eligible balances can be settled on-chain in batches for withdrawals, tips, creator payments, advertising, and governance. This avoids making every interaction depend on blockchain fees or confirmation times.
+Video views, reactions, comments, ranking signals, and provisional rewards should be processed in the OPSVP application ledger. Eligible balances can be settled on-chain in batches for withdrawals, tips, creator payments, advertising, and governance. This avoids making every interaction depend on blockchain fees or confirmation times.
 
 ### 14.2 Initial chain
 
-Solana is the proposed first settlement network because it is designed for high-throughput, low-cost transactions and has a native token-program architecture. The first transferable OPVP token should be deployed only after the points system, fraud controls, and economic simulations are validated.
+Solana is the proposed first settlement network because it is designed for high-throughput, low-cost transactions and has a native token-program architecture. The first transferable OPSVP token should be deployed only after the points system, fraud controls, and economic simulations are validated.
 
 ### 14.3 Optional EVM expansion
 
-OPVP may later deploy representations on BNB Smart Chain, Base, or Ethereum when user demand, liquidity, advertising integrations, or wallet compatibility justify the added complexity. These are not separate OPVP monetary systems. The global supply must remain unified across all networks.
+OPSVP may later deploy representations on BNB Smart Chain, Base, or Ethereum when user demand, liquidity, advertising integrations, or wallet compatibility justify the added complexity. These are not separate OPSVP monetary systems. The global supply must remain unified across all networks.
 
 For a cross-chain transfer, tokens must follow a controlled lock-and-mint or burn-and-mint process:
 
@@ -350,11 +358,11 @@ The supply invariant is:
 ≤ protocol maximum supply
 ```
 
-OPVP should use an independently audited interoperability protocol rather than writing a bridge from scratch. Every bridge requires separate audits, transfer limits, emergency controls, key-management procedures, and monitoring.
+OPSVP should use an independently audited interoperability protocol rather than writing a bridge from scratch. Every bridge requires separate audits, transfer limits, emergency controls, key-management procedures, and monitoring.
 
 ### 14.4 Gas abstraction
 
-Users should not be required to hold SOL, ETH, or BNB merely to claim low-value rewards. Where legally and economically appropriate, OPVP may sponsor or batch settlement transactions and recover costs from platform revenue or clearly disclosed service fees.
+Users should not be required to hold SOL, ETH, or BNB merely to claim low-value rewards. Where legally and economically appropriate, OPSVP may sponsor or batch settlement transactions and recover costs from platform revenue or clearly disclosed service fees.
 
 ## 15. Deployment phases
 
@@ -404,7 +412,7 @@ Gradually open reward verification, governance, moderation, infrastructure opera
 
 ## Conclusion
 
-OPVP is best approached as an open video protocol with transparent incentives, not as a token launch or a new blockchain. The core product should first prove that people can discover, create, and moderate valuable video content. The economic layer should reward verified contribution, remain capped and auditable, and be introduced progressively. Solana is the proposed first settlement chain; additional chains are optional representations governed by one global supply policy.
+OPSVP is best approached as an open video protocol with transparent incentives, not as a token launch or a new blockchain. The core product should first prove that people can discover, create, and moderate valuable video content. The economic layer should reward verified contribution, remain capped and auditable, and be introduced progressively. Solana is the proposed first settlement chain; additional chains are optional representations governed by one global supply policy.
 
 Open source can strengthen security when paired with disciplined review, reproducible builds, audits, and constrained governance. It cannot by itself prove that interactions are genuine or that a token economy is sustainable. Those claims require adversarial testing, measurable evidence, and continuous public scrutiny.
 
