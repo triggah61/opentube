@@ -1,22 +1,25 @@
-# OpenTube Prototype Deployment Plan
+# OpenTube (OPCVP) Creator Video Platform Deployment Plan
 
 **Status:** Prototype plan  
 **Version:** 0.1  
-**Date:** 2026-08-18
+**Date:** 2026-08-19
 
 ## 1. Goal
 
-Build and deploy a usable OpenTube web prototype that demonstrates the core video experience and the project’s differentiated reward system:
+Build and deploy a usable OPCVP web prototype that demonstrates a YouTube-style creator video experience, immediate creator monetization, and reputation-based community moderation:
 
-- browse a personalized feed;
-- search and open a watch page;
-- upload and publish a video;
-- react, comment, and follow creators;
+- browse a home feed, subscriptions, search, categories, and creator channels;
+- watch long-form and short-form videos;
+- upload and publish creator video;
+- react, comment, share, save, and subscribe to creators;
+- create paid memberships and premium content;
+- view creator revenue and analytics;
+- opt into community moderation tasks and build moderator reputation;
 - see transparent reward explanations;
 - earn non-transferable participation points; and
-- review creator and user balances.
+- review creator revenue, pending payouts, and non-transferable participation points.
 
-The prototype is an OpenTube product inspired by familiar video-platform interaction patterns. It should not copy YouTube branding, logos, proprietary assets, exact visual styling, or page-by-page trade dress.
+The prototype is an OPCVP product with a familiar video-platform interaction model. It should not copy YouTube branding, logos, proprietary assets, exact visual styling, or page-by-page trade dress.
 
 ## 2. Prototype boundary
 
@@ -27,24 +30,27 @@ The prototype is an OpenTube product inspired by familiar video-platform interac
 - video metadata and upload records;
 - object storage for prototype media;
 - video playback with poster images;
-- home feed, subscriptions/following feed, search results, and watch page;
-- reactions, comments, follows, and watch progress;
+- Home and Following feeds, topic discovery, search results, creator channels, and video pages;
+- reactions, comments, subscriptions, saves, shares, and watch progress;
+- memberships, premium video access, payment-provider checkout, refunds, and payout status;
+- creator analytics and exportable creator/member data;
 - points ledger with pending and verified balances;
 - reward explanation panel;
 - creator upload dashboard;
-- basic moderation queue;
+- reporting, moderation queue, appeals, and moderator reputation;
 - feature-flagged ranking algorithm;
 - audit-friendly event records; and
 - error monitoring and basic analytics.
 
 ### Explicitly excluded from v0
 
-- transferable cryptocurrency;
+- transferable cryptocurrency or token issuance;
 - Solana token or smart contract;
 - cross-chain bridges;
-- real-money advertising purchases;
+- full advertising marketplace;
 - algorithmic proof that a user is human;
 - unrestricted public uploads without moderation controls;
+- direct messages, stories, reposts, and advanced social-network features;
 - native desktop or mobile apps; and
 - decentralized storage or a new blockchain.
 
@@ -54,19 +60,20 @@ The prototype is an OpenTube product inspired by familiar video-platform interac
 
 The shell uses recognizable video-platform conventions while remaining visually distinct:
 
-- compact top bar with OpenTube identity, search, create/upload, points balance, and account menu;
-- collapsible left navigation on desktop;
-- bottom navigation on mobile;
-- content-first responsive grid;
+- compact top bar with OPSVP identity, search, notifications, points balance, and account menu;
+- standard video player as the primary surface, with optional vertical playback for short videos;
+- bottom navigation on mobile for Home, Subscriptions, Create, Studio, and Profile;
+- desktop layout that preserves the vertical feed while adding creator and moderation tools;
 - persistent but non-intrusive reward status;
 - keyboard-accessible controls and visible focus states.
 
-### 3.2 Home feed
+### 3.2 Home and discovery feeds
 
 The home surface contains:
 
-- topic chips or filters;
-- video cards with thumbnail, title, creator, duration, views, and reward eligibility status;
+- Home and Following tabs;
+- video cards and a standard watch page with creator identity and social actions;
+- topic chips, search, categories, and creator discovery;
 - a clear distinction between recommended, following, and sponsored content;
 - exploration slots for new creators; and
 - a “why this was recommended” explanation.
@@ -84,16 +91,16 @@ score = relevance
 
 No reward should be attached to ranking position alone.
 
-### 3.3 Watch page
+### 3.3 Video interaction surface
 
-The watch page contains:
+The video surface contains:
 
-- video player and playback state;
-- title, creator, follow control, and metadata;
-- reaction and share controls;
+- standard video player with playback state and optional vertical mode;
+- creator channel, subscription control, title, description, categories, and tags;
+- like, comment, remix, save, and share controls;
 - points/reward explanation;
 - comments and moderation actions;
-- related videos; and
+- related videos and creator recommendations; and
 - report and accessibility controls.
 
 The reward panel should explain what is pending, what is verified, why a reward was limited, and how to appeal. Avoid presenting an unverified estimate as money.
@@ -110,15 +117,28 @@ Creators need:
 - pending versus verified balances; and
 - moderation or copyright notices.
 
-### 3.5 Admin and trust console
+### 3.5 Monetization and creator studio
+
+Creators need:
+
+- upload and processing status;
+- memberships and premium-content settings;
+- pricing, access, refund, and payout status;
+- views, retention, subscribers, conversion, and revenue analytics;
+- export of creator and member data; and
+- moderation, copyright, and payment notices.
+
+### 3.6 Admin and trust console
 
 Operators need a restricted console for:
 
 - moderation queue;
+- community moderation tasks and reviewer reputation;
 - suspicious-event review;
 - account and content flags;
 - reward holds;
 - appeals;
+- payment, refund, payout, and copyright cases;
 - audit logs; and
 - system health.
 
@@ -197,11 +217,11 @@ For v0, points are database balances and are not transferable, redeemable, or ma
 
 **Exit criteria:** a user can sign in, navigate the shell, and create a profile in a development environment.
 
-### Phase 2 — Video vertical slice
+### Phase 2 — Video and creator vertical slice
 
-**Work:** upload metadata, object-storage upload, processing state, poster image, playback, home feed, watch page, and basic search.
+**Work:** creator channels, upload metadata, object-storage upload, processing state, poster image, standard playback, short-form playback option, Home and Following feeds, discovery, and basic search.
 
-**Exit criteria:** an authenticated creator can upload a short test video and another user can discover and play it on desktop and mobile layouts.
+**Exit criteria:** an authenticated creator can publish a short vertical test video and another user can discover, swipe through, and interact with it on mobile and desktop layouts.
 
 ### Phase 3 — Social interactions
 
@@ -209,31 +229,37 @@ For v0, points are database balances and are not transferable, redeemable, or ma
 
 **Exit criteria:** all mutations are authenticated, rate-limited, auditable, and reversible where appropriate.
 
-### Phase 4 — Points and explanations
+### Phase 4 — Monetization and creator analytics
+
+**Work:** memberships, premium content, payment-provider checkout, refunds, payout ledger, creator revenue analytics, and data export.
+
+**Exit criteria:** a creator can configure a paid offering, a user can purchase access in a test environment, and the system can reconcile revenue, fees, refunds, and payout status.
+
+### Phase 5 — Points and explanations
 
 **Work:** event schema, pending/verified balances, reward journal, caps, reward explanation UI, daily limits, and operator review.
 
 **Exit criteria:** the system can explain every awarded or withheld point and replay a user’s balance from the journal.
 
-### Phase 5 — Ranking and trust beta
+### Phase 6 — Ranking and trust beta
 
 **Work:** versioned deterministic ranking, “why this was recommended,” safety filters, suspicious-pattern detection, appeals, and abuse test fixtures.
 
 **Exit criteria:** seeded bot and collusion scenarios cannot dominate the feed or drain the points budget in test environments.
 
-### Phase 6 — Private alpha
+### Phase 7 — Private alpha
 
 **Work:** invite-only access, synthetic and human test cohorts, performance testing, moderation procedures, incident response, backups, and data-retention verification.
 
 **Exit criteria:** stable operation for a defined test period with documented latency, error, moderation, and false-positive metrics.
 
-### Phase 7 — Public prototype beta
+### Phase 8 — Public prototype beta
 
 **Work:** public landing page, documentation, terms, privacy policy, safety policy, feedback channels, support process, and production monitoring.
 
 **Exit criteria:** public users can use the product safely, points remain clearly non-financial, and operators can respond to abuse and outages.
 
-### Phase 8 — Token-readiness research
+### Phase 9 — Deferred token-readiness research
 
 **Work:** only after product evidence, model Solana settlement, legal review, token economics, custody, wallet recovery, and security audits.
 
@@ -314,8 +340,8 @@ Do not optimize for raw watch time or raw engagement before trust and quality me
 The prototype is complete when:
 
 1. A new user can sign up and understand the points system.
-2. A creator can upload and publish a short video.
-3. A viewer can discover, watch, react, comment, and follow.
+2. A creator can upload and publish a video, configure a paid offering, and view test revenue.
+3. A viewer can discover, watch, react, comment, and subscribe.
 4. The feed and reward explanations are understandable and testable.
 5. A user can see pending, verified, and rejected reward events.
 6. Operators can moderate content and review suspicious activity.
@@ -324,11 +350,13 @@ The prototype is complete when:
 
 ## 12. Next implementation tasks
 
-- Define the OpenTube visual identity and design tokens.
+- Define the OPCVP visual identity and design tokens.
 - Create the repository application scaffold.
 - Add database schema and local seed data.
-- Build the responsive app shell and home feed with mock data.
-- Add the watch page and creator page.
+- Build the responsive app shell and Home/Following feeds with mock data.
+- Add the standard video surface, creator channel, and category/search discovery pages.
+- Add memberships, premium-content access, checkout, payout states, and creator analytics.
+- Add moderation tasks, reviewer reputation, appeals, and reward-accuracy audits.
 - Add upload metadata and a fake processing pipeline.
 - Add the points journal and reward explanation panel.
 - Add automated tests for reward caps and replayable balances.
